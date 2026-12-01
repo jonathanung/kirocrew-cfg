@@ -1,0 +1,158 @@
+<style>
+.ss{--ss-ember:#d9692a;--ss-ok:#2f9e6b;--ss-no:#c2453d;--ss-wait:#c99a1e;
+  --ss-card:var(--card,#fff);--ss-line:var(--border,#d4d4d8);--ss-text:var(--text,#1f2328);
+  --ss-strong:var(--text-strong,#0b0d10);--ss-muted:var(--muted,#6b7280);
+  --ss-mono:var(--font-mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);
+  font:13px/1.5 var(--font-sans,system-ui,-apple-system,"Segoe UI",sans-serif);
+  color:var(--ss-text);background:color-mix(in srgb,var(--bg,#fafafa) 94%,var(--ss-ember) 6%);
+  padding:20px clamp(12px,3vw,32px) 40px;min-height:100vh;box-sizing:border-box}
+.ss *{box-sizing:border-box}
+.ss-in{max-width:1000px;margin:0 auto;display:grid;gap:14px}
+.ss-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.ss-head h1{margin:0;font-size:24px;color:var(--ss-strong)}
+.ss-head h1 b{color:var(--ss-ember)}
+.ss-sub{color:var(--ss-muted);font-size:12px}
+.ss-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ss-count{background:var(--ss-card);border:1px solid var(--ss-line);border-radius:10px;padding:10px 12px}
+.ss-count .n{font-size:22px;font-weight:650;color:var(--ss-strong);font-variant-numeric:tabular-nums}
+.ss-count .l{font-size:12px;color:var(--ss-muted)}
+.ss h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ss-muted);margin:10px 0 0}
+.ss-card{background:var(--ss-card);color:var(--card-fg,var(--ss-text));border:1px solid var(--ss-line);border-radius:10px;padding:12px 14px}
+.ss-prop{border-left:4px solid var(--ss-ember)}
+.ss-row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ss-name{font-family:var(--ss-mono);font-weight:600;color:var(--ss-strong)}
+.ss-meta{font-size:12px;color:var(--ss-muted);font-variant-numeric:tabular-nums}
+.ss-title{margin:4px 0 0;color:var(--ss-strong)}
+.ss-why{margin:2px 0 0;color:var(--ss-muted)}
+.ss-pill{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;border:1px solid}
+.ss-pill.pending{color:var(--ss-wait);border-color:color-mix(in srgb,var(--ss-wait) 50%,var(--ss-line));background:color-mix(in srgb,var(--ss-wait) 12%,var(--ss-card))}
+.ss-pill.approved,.ss-pill.applied{color:var(--ss-ok);border-color:color-mix(in srgb,var(--ss-ok) 50%,var(--ss-line));background:color-mix(in srgb,var(--ss-ok) 12%,var(--ss-card))}
+.ss-pill.declined{color:var(--ss-no);border-color:color-mix(in srgb,var(--ss-no) 50%,var(--ss-line));background:color-mix(in srgb,var(--ss-no) 12%,var(--ss-card))}
+.ss details{margin-top:8px}
+.ss summary{cursor:pointer;font-size:12.5px;color:var(--accent,var(--ss-ember))}
+.ss ul.ev{margin:6px 0 0;padding-left:18px}
+.ss ul.ev li{margin:2px 0;overflow-wrap:anywhere}
+.ss pre.diff{margin:8px 0 0;padding:8px 0;border:1px solid var(--ss-line);border-radius:8px;overflow:auto;
+  font:12px/1.45 var(--ss-mono);background:color-mix(in srgb,var(--ss-card) 92%,var(--ss-text) 8%);max-height:420px}
+.ss pre.diff span{display:block;padding:0 10px;white-space:pre}
+.ss pre.diff .add{background:color-mix(in srgb,var(--ss-ok) 18%,transparent)}
+.ss pre.diff .del{background:color-mix(in srgb,var(--ss-no) 18%,transparent)}
+.ss pre.diff .hunk{color:var(--ss-muted)}
+.ss table{width:100%;border-collapse:collapse}
+.ss td,.ss th{text-align:left;padding:6px 8px;border-top:1px solid var(--ss-line);vertical-align:top}
+.ss th{font-size:12px;color:var(--ss-muted);font-weight:600;border-top:none}
+.ss td.mono{font-family:var(--ss-mono);overflow-wrap:anywhere}
+.ss-empty{color:var(--ss-muted);font-style:italic}
+.ss-stale{opacity:.55}
+[hidden]{display:none!important}
+</style>
+<div class="ss"><div class="ss-in">
+  <header class="ss-head">
+    <h1>Skill <b>Smith</b></h1>
+    <span class="ss-sub">Last updated: <span id="ss-upd">—</span></span>
+  </header>
+
+  <section class="ss-counts" aria-label="Counts">
+    <div class="ss-count"><div class="n" id="ss-n-pending">—</div><div class="l">waiting for your OK</div></div>
+    <div class="ss-count"><div class="n" id="ss-n-applied">—</div><div class="l">applied, last 30 days</div></div>
+    <div class="ss-count"><div class="n" id="ss-n-skills">—</div><div class="l">skills I watch</div></div>
+    <div class="ss-count"><div class="n" id="ss-n-run">—</div><div class="l" id="ss-l-run">last daily pass</div></div>
+  </section>
+
+  <h2>Needs your OK</h2>
+  <div id="ss-props" class="ss-in"><div class="ss-empty">Loading…</div></div>
+
+  <h2>Recent changes</h2>
+  <div class="ss-card"><div id="ss-changes"><div class="ss-empty">Loading…</div></div></div>
+
+  <h2>Skills I watch</h2>
+  <div class="ss-card"><div id="ss-skills"><div class="ss-empty">Loading…</div></div></div>
+
+  <h2>Last daily pass</h2>
+  <div class="ss-card" id="ss-run"><div class="ss-empty">Loading…</div></div>
+  <noscript>This page needs script to draw.</noscript>
+</div></div>
+<script>
+(function(){
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=String(txt);return e;}
+  function day(d){if(!d)return '';var x=new Date(d);return isNaN(x)?String(d):x.toISOString().slice(0,10);}
+  function when(d){if(!d)return '—';var x=new Date(d);return isNaN(x)?String(d):x.toLocaleString();}
+  function arr(v){return Array.isArray(v)?v:[];}
+  function stale(box,m){box.classList.toggle('ss-stale',!!(m&&m.missing));}
+  function set(id,v){var n=document.getElementById(id);if(n)n.textContent=v;}
+  function diffPre(text){
+    var pre=el('pre','diff');
+    String(text||'').split('\n').forEach(function(line){
+      var c=line.indexOf('@@')===0?'hunk':(line.charAt(0)==='+'&&line.indexOf('+++')!==0)?'add':(line.charAt(0)==='-'&&line.indexOf('---')!==0)?'del':'';
+      pre.appendChild(el('span',c,line===''?' ':line));
+    });
+    return pre;
+  }
+  var K=window.kirocrew||{subscribe:function(){}};
+
+  K.subscribe('proposed',function(v,n,m){
+    var box=document.getElementById('ss-props');box.textContent='';
+    var all=arr(v),open=all.filter(function(p){return p&&(!p.status||p.status==='pending'||p.status==='approved');});
+    set('ss-n-pending',all.filter(function(p){return p&&(!p.status||p.status==='pending');}).length);
+    if(!open.length)box.appendChild(el('div','ss-empty','Nothing waiting for your OK.'));
+    open.forEach(function(p){
+      var c=el('article','ss-card ss-prop'),r=el('div','ss-row');
+      r.appendChild(el('span','ss-name',p.skill||'?'));
+      r.appendChild(el('span','ss-pill '+(p.status||'pending'),p.status||'pending'));
+      if(p.date)r.appendChild(el('span','ss-meta',day(p.date)));
+      if(p.source)r.appendChild(el('span','ss-meta','from '+p.source));
+      if(p.id)r.appendChild(el('span','ss-meta',p.id));
+      c.appendChild(r);
+      c.appendChild(el('p','ss-title',p.change||''));
+      if(p.reason)c.appendChild(el('p','ss-why','Why: '+p.reason));
+      var ev=arr(p.evidence);
+      if(ev.length){var d=el('details');d.appendChild(el('summary',null,'Evidence ('+ev.length+')'));
+        var ul=el('ul','ev');ev.forEach(function(e){ul.appendChild(el('li',null,e));});d.appendChild(ul);c.appendChild(d);}
+      if(p.diff){var d2=el('details');d2.appendChild(el('summary',null,'Diff'));d2.appendChild(diffPre(p.diff));c.appendChild(d2);}
+      box.appendChild(c);
+    });
+    stale(box,m);
+  });
+
+  K.subscribe('recent_changes',function(v,n,m){
+    var box=document.getElementById('ss-changes');box.textContent='';
+    var rows=arr(v).slice().sort(function(a,b){return String((b||{}).date).localeCompare(String((a||{}).date));});
+    var cut=Date.now()-30*864e5;
+    set('ss-n-applied',rows.filter(function(r){var t=Date.parse((r||{}).date);return !isNaN(t)&&t>=cut;}).length);
+    if(!rows.length){box.appendChild(el('div','ss-empty','No changes applied yet.'));stale(box,m);return;}
+    var t=el('table'),h=el('tr');['Date','Skill','Change','Backup'].forEach(function(x){h.appendChild(el('th',null,x));});t.appendChild(h);
+    rows.forEach(function(r){r=r||{};var tr=el('tr');tr.appendChild(el('td','mono',day(r.date)));tr.appendChild(el('td','mono',r.skill||''));
+      tr.appendChild(el('td',null,r.summary||''));tr.appendChild(el('td','mono',r.backup||''));t.appendChild(tr);});
+    box.appendChild(t);stale(box,m);
+  });
+
+  K.subscribe('skills',function(v,n,m){
+    var box=document.getElementById('ss-skills');box.textContent='';
+    var rows=arr(v);set('ss-n-skills',rows.length);
+    if(!rows.length){box.appendChild(el('div','ss-empty','No skills found yet.'));stale(box,m);return;}
+    var t=el('table'),h=el('tr');['Skill','What it is for','Last change'].forEach(function(x){h.appendChild(el('th',null,x));});t.appendChild(h);
+    rows.forEach(function(s){s=s||{};var log=arr(s.changelog).slice().sort(function(a,b){return String((b||{}).date).localeCompare(String((a||{}).date));});
+      var tr=el('tr'),td=el('td','mono');td.appendChild(el('div',null,(s.name||'?')+(s.version?' v'+s.version:'')));
+      if(s.path)td.appendChild(el('div','ss-meta',s.path));tr.appendChild(td);
+      tr.appendChild(el('td',null,s.purpose||''));
+      var last=el('td');if(log[0]){last.appendChild(el('div','ss-meta',day(log[0].date)));last.appendChild(el('div',null,log[0].change||''));}else last.appendChild(el('span','ss-meta','—'));
+      tr.appendChild(last);t.appendChild(tr);});
+    box.appendChild(t);stale(box,m);
+  });
+
+  K.subscribe('last_run',function(v,n,m){
+    var box=document.getElementById('ss-run');box.textContent='';
+    if(!v||typeof v!=='object'){box.appendChild(el('div','ss-empty','No daily pass yet.'));set('ss-n-run','—');stale(box,m);return;}
+    set('ss-n-run',v.quiet?'quiet':String(v.proposals_added!=null?v.proposals_added:'?')+' new');
+    set('ss-l-run','last pass '+day(v.at));
+    var r=el('div','ss-row');r.appendChild(el('span','ss-meta',when(v.at)));
+    [['reviews checked',v.reviews_checked],['new comments',v.new_comments],['chat items',v.chat_items],['proposals',v.proposals_added]].forEach(function(p){
+      if(p[1]!=null)r.appendChild(el('span','ss-meta',p[0]+': '+p[1]));});
+    box.appendChild(r);
+    if(v.note)box.appendChild(el('p','ss-why',v.note));
+    stale(box,m);
+  });
+
+  K.subscribe('updated_at',function(v){set('ss-upd',when(v));});
+})();
+</script>

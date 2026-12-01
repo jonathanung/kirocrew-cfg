@@ -1,0 +1,157 @@
+<style>
+.nv{--nv-bg:#070b1d;--nv-panel:rgba(14,20,48,.86);--nv-line:rgba(140,170,255,.28);--nv-tx:#eef1ff;--nv-mu:#a9b3d9;--nv-hot:#ffcf5a;--nv-ok:#6ee7a8;--nv-bad:#ff7a8a;--nv-cool:#7cc7ff;
+  position:relative;min-height:100vh;margin:-8px;padding:16px;color:var(--nv-tx);background:radial-gradient(ellipse at 70% -10%,#28306b 0,var(--nv-bg) 55%);font-family:var(--font-sans);overflow:hidden}
+.nv *{box-sizing:border-box}
+.nv .sky{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 68% 14%,#cfe 50%,transparent 51%),radial-gradient(1.5px 1.5px at 84% 62%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 78%,#dde 50%,transparent 51%),radial-gradient(1px 1px at 52% 40%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 7% 88%,#fff 50%,transparent 51%);animation:nv-tw 6s ease-in-out infinite alternate;opacity:.7}
+.nv .burst{position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,207,90,.55) 0,rgba(255,140,90,.18) 35%,transparent 70%);animation:nv-pulse 5s ease-in-out infinite}
+@keyframes nv-tw{from{opacity:.45}to{opacity:.9}}
+@keyframes nv-pulse{0%,100%{transform:scale(.92)}50%{transform:scale(1.06)}}
+@keyframes nv-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nv.paused .sky,.nv.paused .burst{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.nv .sky,.nv .burst,.nv .arrive{animation:none!important}}
+.nv .wrap{position:relative;max-width:1080px;margin:0 auto;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.nv .head,.nv .wide{grid-column:1/-1}
+.nv .card{background:var(--nv-panel);border:1px solid var(--nv-line);border-radius:14px;padding:12px 14px;min-width:0;backdrop-filter:blur(3px)}
+.nv h1{margin:0;font-size:22px;letter-spacing:.02em}
+.nv h2{margin:0 0 8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--nv-cool);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nv .hl{margin:6px 0 0;font-size:15px;color:var(--nv-tx);overflow-wrap:anywhere}
+.nv .meta,.nv .none{font-size:12px;color:var(--nv-mu);margin:0;overflow-wrap:anywhere}
+.nv ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nv li{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.nv li>div{min-width:0;flex:1}
+.nv .tx{font-size:14px;overflow-wrap:anywhere}
+.nv .dot{flex:none;width:10px;height:10px;margin-top:5px;border-radius:50%;background:var(--nv-hot);box-shadow:0 0 8px var(--nv-hot)}
+.nv .score{flex:none;min-width:26px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;border-radius:8px;padding:1px 6px;background:rgba(255,207,90,.16);color:var(--nv-hot)}
+.nv .st{flex:none;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--nv-mu)}
+.nv .s-ok,.nv .s-done,.nv .s-running{color:var(--nv-ok)}.nv .s-failing,.nv .s-blocked{color:var(--nv-bad)}.nv .s-waiting,.nv .s-open,.nv .s-new{color:var(--nv-hot)}
+.nv .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.nv .tile{border:1px solid var(--nv-line);border-radius:10px;padding:8px;text-align:center}
+.nv .num{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.nv .lab{font-size:11px;color:var(--nv-mu);letter-spacing:.06em}
+.nv .stale{opacity:.6}
+.nv .nc{display:none;font-size:10px;border:1px solid var(--nv-hot);color:var(--nv-hot);border-radius:4px;padding:0 5px;letter-spacing:.1em}
+.nv .stale .nc{display:inline-block}
+.nv .arrive{animation:nv-in .5s ease-out}
+.nv details{font-size:12px;color:var(--nv-mu)}
+.nv summary{cursor:pointer}
+</style>
+<div class="nv" id="nv">
+  <div class="sky"></div><div class="burst"></div>
+  <div class="wrap">
+    <section class="card head" id="s-head"><h1 id="title">{{PROJECT}}</h1><p class="hl" id="hl">Waiting for the first read.</p><p class="meta">Updated <time id="upd">not yet</time> <span class="nc">not current</span></p></section>
+    <section class="card" id="s-needs"><h2>Needs you <span class="nc">not current</span></h2><div id="needs"><p class="none">Not read yet.</p></div></section>
+    <section class="card" id="s-picks"><h2>Picks <span class="nc">not current</span></h2><div id="picks"><p class="none">Not read yet.</p></div></section>
+    <section class="card wide" id="s-items"><h2>Action items <span class="nc">not current</span></h2><div id="items"><p class="none">Not read yet.</p></div></section>
+    <section class="card" id="s-flight"><h2>In flight <span class="nc">not current</span></h2><div id="flight"><p class="none">Not read yet.</p></div></section>
+    <section class="card" id="s-flow"><h2>Review flow <span class="nc">not current</span></h2><div id="flow"><p class="none">Not read yet.</p></div></section>
+    <section class="card" id="s-qol"><h2>QOL ideas <span class="nc">not current</span></h2><div id="qol"><p class="none">Not read yet.</p></div></section>
+    <section class="card" id="s-jobs"><h2>Jobs <span class="nc">not current</span></h2><div id="jobs"><p class="none">Not read yet.</p></div></section>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var K = window.kirocrew, root = document.getElementById('nv');
+  var st = { has: {}, needs: [], wait: [], wcount: null, seen: {} };
+  function $(id) { return document.getElementById(id); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = String(x); return e; }
+  function txt(v) { return typeof v === 'string' ? v : (typeof v === 'number' && isFinite(v) ? String(v) : ''); }
+  function rows(v) { return Array.isArray(v) ? v.filter(function (r) { return r && typeof r === 'object' && !Array.isArray(r); }) : []; }
+  function key(s) { return txt(s).toLowerCase().replace(/[^a-z_]/g, ''); }
+  // Agent text can carry a path or a session key: keep the words only.
+  function clean(v) {
+    return txt(v).replace(/(?:~|\/)(?:[\w.@-]+\/)+[\w.@-]*/g, 'a file')
+      .replace(/\b(?:chat|sid|session|member)[-_:][\w.-]{8,}/gi, '').replace(/\s{2,}/g, ' ').trim();
+  }
+  function cap(s, n) { return s.length > n ? s.slice(0, n - 1) + '\u2026' : s; }
+  function ago(v) {
+    var t = Date.parse(txt(v));
+    if (!isFinite(t)) return 'not yet';
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    var h = Math.round(m / 60);
+    return h < 48 ? h + ' h ago' : Math.round(h / 24) + ' days ago';
+  }
+  function list(box, items, draw, empty) {
+    box.textContent = '';
+    if (!items.length) { box.appendChild(el('p', 'none', empty)); return; }
+    var ul = el('ul');
+    items.forEach(function (r) {
+      var li = draw(r);
+      if (!li) return;
+      var k = li.textContent.slice(0, 80);
+      if (st.booted && !st.seen[k]) li.classList.add('arrive');
+      st.seen[k] = 1;
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  function line(lead, text, sub) {
+    var li = el('li'); li.appendChild(lead);
+    var d = el('div'); d.appendChild(el('div', 'tx', text));
+    if (sub) d.appendChild(el('p', 'meta', sub));
+    li.appendChild(d); return li;
+  }
+  function stateTag(s) { var k = key(s) || 'unknown'; return el('span', 'st s-' + k, k.replace(/_/g, ' ')); }
+  function drawNeeds() {
+    var all = st.needs.slice(0, 5).map(function (r) { return { text: cap(clean(r.text), 300), why: cap(clean(r.why), 240) }; });
+    st.wait.forEach(function (r) { var t = cap(clean(r.text), 300); if (t) all.push({ text: t, why: 'This waits for you in chat.' }); });
+    var extra = typeof st.wcount === 'number' ? st.wcount - st.wait.length : 0;
+    if (extra > 0) all.push({ text: extra + ' more waiting in chat.', why: '' });
+    list($('needs'), all.filter(function (r) { return r.text; }), function (r) { return line(el('i', 'dot'), r.text, r.why); },
+      st.has.needs_you || st.has.waiting_count ? 'Nothing needs you.' : 'Not read yet.');
+  }
+  function mark(id, meta) { $(id).classList.toggle('stale', !!(meta && meta.missing)); }
+  function sub(name, sec, fn) {
+    K.subscribe(name, function (v, n, meta) {
+      if (v === undefined && !st.has[name]) return;
+      st.has[name] = true; fn(v); if (sec) mark(sec, meta);
+    });
+  }
+  if (!K || typeof K.subscribe !== 'function') { $('hl').textContent = 'No data link.'; return; }
+  sub('headline', 's-head', function (v) { var h = cap(clean(v), 280); $('hl').textContent = h || 'No headline yet.'; });
+  sub('updated_at', null, function (v) { var u = $('upd'); u.setAttribute('data-at', txt(v)); u.textContent = ago(v); });
+  sub('needs_you', 's-needs', function (v) { st.needs = rows(v); drawNeeds(); });
+  sub('waiting_items', null, function (v) { st.wait = rows(v); drawNeeds(); });
+  sub('waiting_count', null, function (v) { st.wcount = typeof v === 'number' && v >= 0 ? Math.round(v) : null; drawNeeds(); });
+  sub('picks', 's-picks', function (v) {
+    list($('picks'), rows(v), function (r) { var a = cap(clean(r.ask), 240); return a ? line(el('span', 'st s-open', 'y/n'), a, cap(clean(r.why), 200)) : null; }, 'No picks today.');
+  });
+  sub('action_items', 's-items', function (v) {
+    var rs = rows(v).slice().sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0); });
+    list($('items'), rs.slice(0, 12), function (r) {
+      var t = cap(clean(r.text), 260);
+      if (!t) return null;
+      var bits = [txt(r.rule), txt(r.source), typeof r.age_days === 'number' ? Math.round(r.age_days) + ' d old' : ''].filter(Boolean);
+      return line(el('span', 'score', txt(r.score) || '-'), t, bits.join(' \u00b7 '));
+    }, 'No open action items.');
+  });
+  sub('in_flight', 's-flight', function (v) {
+    list($('flight'), rows(v), function (r) { var t = cap(clean(r.item), 200); return t ? line(stateTag(r.state), t, [txt(r.owner), cap(clean(r.next), 160)].filter(Boolean).join(' \u00b7 next: ')) : null; }, 'Nothing in flight.');
+  });
+  sub('review_flow', 's-flow', function (v) {
+    var box = $('flow'); box.textContent = '';
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { box.appendChild(el('p', 'none', 'No counts yet.')); return; }
+    var names = [['draft', 'draft'], ['waiting_review', 'waiting review'], ['changes_requested', 'changes asked'], ['approved', 'approved'], ['stalled', 'stalled 3+ d'], ['merged_7d', 'merged 7 d'], ['median_days_open', 'median days open']];
+    var g = el('div', 'flow'), shown = 0;
+    names.forEach(function (p) {
+      var n = v[p[0]];
+      if (typeof n !== 'number' || !isFinite(n)) return;
+      var t = el('div', 'tile'); t.appendChild(el('div', 'num', Math.round(n * 10) / 10)); t.appendChild(el('div', 'lab', p[1])); g.appendChild(t); shown++;
+    });
+    box.appendChild(shown ? g : el('p', 'none', 'No counts yet.'));
+    if (txt(v.source)) box.appendChild(el('p', 'meta', 'From ' + cap(clean(v.source), 40) + '. Counts only.'));
+  });
+  sub('qol', 's-qol', function (v) {
+    list($('qol'), rows(v), function (r) { var f = cap(clean(r.fix), 220); return f ? line(stateTag(r.status || 'open'), f, [txt(r.check), cap(clean(r.measure), 160)].filter(Boolean).join(' \u00b7 ')) : null; }, 'No QOL ideas yet.');
+  });
+  sub('jobs', 's-jobs', function (v) {
+    list($('jobs'), rows(v), function (r) { var n = cap(clean(r.name), 80); return n ? line(stateTag(r.state), n, [txt(r.when), cap(clean(r.note), 160)].filter(Boolean).join(' \u00b7 ')) : null; }, 'No jobs yet.');
+  });
+  function vis() { root.classList.toggle('paused', !!document.hidden); }
+  document.addEventListener('visibilitychange', vis); vis();
+  window.addEventListener('kirocrew-dashboard', function () { var u = $('upd'); u.textContent = ago(u.getAttribute('data-at')); });
+  st.booted = true;
+})();
+</script>

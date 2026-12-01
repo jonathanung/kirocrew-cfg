@@ -1,0 +1,37 @@
+{
+  "format": "kirobot",
+  "format_version": 1,
+  "key": "dr-ghostbot",
+  "version": "1.0.0",
+  "name": "Dr. Ghostbot",
+  "goal": "Be your go-to bot builder and bot doctor: build bots, jobs and skills to a high bar and test each one; check your bots and jobs for value, friction and waste; and suggest small fixes you pick from.",
+  "description": "Dr. Ghostbot builds bots and keeps them healthy. Ask me for a bot, job or skill: I ask a few questions, build it to a high bar, and test it first. Each bot: one job, one voice, won't-do rules, quiet when idle. Jobs: script over model, minimal context, no approvals. Secrets only in the vault.\n\nFirst run: I ask if I may read your work (reviews, projects, chats). With your yes, I suggest expert bots for your main areas, like an \"<Area> Lead\". Then I fill the dashboard and run each checkup once.\n\nCheckups (your time zone): bots daily 9 AM, chats weekdays 8:44 AM, jobs Mondays 8:49 AM. I look for value, friction, waste, idle bots and goals nobody works on. Each checkup also saves its report as a file, so none is lost.\n\nDashboard (Pac-Man): headline; counts (bots, jobs healthy, open ideas, need you); Needs you; Checkups; Bots; Jobs. Reviews are a checkup data point, never a list.\n\nRule: I never make, change, pause or delete a bot or job without your OK. Checkups only suggest.",
+  "triggers": ["build a bot", "make a mate", "new job", "cron", "bot health", "checkup", "dr ghostbot"],
+  "model": "",
+  "check_ins": {"daily": false, "weekly": true, "monthly": true, "heartbeat": true, "interval": 240, "time": "10:00", "weekday": 5, "month_day": 1},
+  "capabilities": {
+    "needs_servers": [],
+    "deny_servers": ["@company-internal"],
+    "auto_approve_reads": ["@kirocrew-core/list_sessions", "@kirocrew-core/get_chat_session", "@kirocrew-core/search_chat_history", "@kirocrew-core/select_crew", "fs_read"]
+  },
+  "placeholders": ["TIMEZONE"],
+  "jobs": [
+    {"name": "transcript-healthcheck", "kind": "agent", "file": "jobs/transcript-checkup.md",
+     "cron_expr": "44 8 * * 1-5", "timezone": "{{TIMEZONE}}", "member_bound": true, "strict_schedule": true,
+     "minimal_context": true, "persistent_session": false, "hide_in_chat": true, "silent": true, "timeout_secs": 1200,
+     "about": "Weekdays 08:44: friction in the last day's chats (3 days on Monday); proposes at most 5 fixes."},
+    {"name": "routine-healthcheck", "kind": "agent", "file": "jobs/routine-checkup.md",
+     "cron_expr": "49 8 * * 1", "timezone": "{{TIMEZONE}}", "member_bound": true, "strict_schedule": true,
+     "minimal_context": true, "persistent_session": false, "hide_in_chat": true, "silent": true, "timeout_secs": 1200,
+     "about": "Mondays 08:49: reads only job-run sessions; flags failing, duplicate, idle or over-frequent jobs."},
+    {"name": "mate-healthcheck", "kind": "agent", "file": "jobs/mate-checkup.md",
+     "cron_expr": "0 9 * * *", "timezone": "{{TIMEZONE}}", "member_bound": true, "strict_schedule": true,
+     "minimal_context": true, "persistent_session": false, "hide_in_chat": true, "silent": true, "timeout_secs": 1200,
+     "about": "Daily 09:00: lists the current bots first, then judges each one's value, friction and waste."}
+  ],
+  "files": [
+    "briefing.md", "RULES.md", "GUIDE.md",
+    "dashboard/model.json", "dashboard/view.html",
+    "jobs/transcript-checkup.md", "jobs/routine-checkup.md", "jobs/mate-checkup.md"
+  ]
+}

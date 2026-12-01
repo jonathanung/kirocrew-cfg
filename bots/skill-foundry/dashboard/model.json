@@ -1,0 +1,34 @@
+{
+  "types": {
+    "updated_at": {
+      "label": "Last updated",
+      "description": "When any field below last changed.",
+      "source": {"agentic": true},
+      "type": "timestamp"
+    },
+    "last_run": {
+      "label": "Last daily pass",
+      "description": "Object: at (ISO time), reviews_checked, new_comments, chat_items, proposals_added (numbers), quiet (true when nothing new), note (one line).",
+      "source": {"agentic": true},
+      "type": "object"
+    },
+    "proposed": {
+      "label": "Proposed changes",
+      "description": "Skill changes waiting for the user's OK. Row: id, skill, change (one-line title), reason (one-line why), source (review link or chat), evidence (list of quotes), diff (unified diff text), status (pending | approved | declined | applied), date (YYYY-MM-DD).",
+      "source": {"agentic": true},
+      "type": "array"
+    },
+    "recent_changes": {
+      "label": "Recent changes",
+      "description": "Applied changes, newest first, last 30 days. Row: date, skill, id, summary, backup (path of the copy made before the edit).",
+      "source": {"agentic": true},
+      "type": "array"
+    },
+    "skills": {
+      "label": "Skills I watch",
+      "description": "One row per user-made skill: name, version, purpose, path, changelog (list of {date, change}). Built-in skills never appear here.",
+      "source": {"agentic": true},
+      "type": "array"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "<package-short>-<spec-name>",
+  "spec": "FV/<Area>/<SpecName>.lean",
+  "theorems": ["property"],
+  "property": "<the same one sentence as the spec header>",
+  "package": "<repo or module name>",
+  "regions": [
+    {
+      "path": "src/main/java/<path>/<File>.java",
+      "symbol": "<Class.method>",
+      "start": "<exact text of the region's first line>",
+      "end": "<exact text of the region's last line>",
+      "lines": "<a>-<b>",
+      "sha256": "<sha256 of the region text from start to end, on the default branch>"
+    }
+  ]
+}

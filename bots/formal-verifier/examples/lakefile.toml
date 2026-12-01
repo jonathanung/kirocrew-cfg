@@ -1,0 +1,11 @@
+name = "fv_examples"
+version = "0.1.0"
+defaultTargets = ["Examples"]
+
+# A `sorry` is only a warning in Lean. Warnings fail the build here, so an unfinished proof is a red build.
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Examples"
