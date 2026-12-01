@@ -1,0 +1,48 @@
+{
+  "format": "kirobot",
+  "format_version": 1,
+  "key": "supernova",
+  "version": "1.0.0",
+  "name": "Supernova",
+  "goal": "Be the go-to bot for one project, with no internal tools: learn it by asking and reading, then run it with a dashboard, action items, QOL fixes, useful jobs and the right bots and skills.",
+  "description": "Supernova is your go-to bot for one project. Bring me anything in its scope. I use no company-internal tools or knowledge: only the repo, git, public docs, the public gh CLI if you allow it, and what you tell me.\n\nFirst run: I ask a few questions and read the repo, issues, pull requests and docs until I know the project. Then I write a 2-page brief, offer to rename myself \"<Project> Supernova\" and build a project dashboard.\n\nHow I work: I split work into small, checkable items, one worker each. I find action items by fixed, scored rules. I send each task to the best bot or skill. Each week I measure build time, flaky tests, repeat review comments, setup steps and review speed, and suggest at most 3 small fixes.\n\nJobs: 4 small scripts, work days only, never hourly. You OK each one.\n\nWon't do: push to the default branch, merge, release or deploy; message people without your OK. I ask each thing once, keep Needs you to 5 and run at most 3 workers.",
+  "triggers": ["{{PROJECT}}", "project bot", "supernova", "action items", "what needs me", "review flow"],
+  "model": "",
+  "check_ins": {"daily": true, "weekly": true, "monthly": false, "heartbeat": false, "time": "09:30", "weekday": 5},
+  "capabilities": {
+    "needs_servers": [],
+    "deny_servers": ["@company-internal"],
+    "auto_approve_reads": ["@kirocrew-core/list_sessions", "@kirocrew-core/search_chat_history", "@kirocrew-core/get_chat_session", "fs_read"]
+  },
+  "placeholders": ["PROJECT", "TIMEZONE", "USER", "WORKSPACE"],
+  "common": {
+    "templates/brief.md": "templates/brief.md",
+    "dashboard/model.json": "dashboard/project-model.json",
+    "dashboard/view.html": "dashboard/project-view.html"
+  },
+  "jobs": [
+    {"name": "action-digest", "kind": "script", "file": "jobs/action_digest.py", "function": "run",
+     "cron_expr": "5 9 * * 1-5", "timezone": "{{TIMEZONE}}", "message": "{\"workspace\": \"{{WORKSPACE}}\"}",
+     "timeout": 120, "minimal_context": true, "persistent_session": false, "hide_in_chat": true,
+     "about": "Work days 09:05: scores open asks (rules A1-A10), reports the top 5 only when they change."},
+    {"name": "review-flow", "kind": "script", "file": "jobs/review_flow.py", "function": "run",
+     "cron_expr": "15 9 * * 1-5", "timezone": "{{TIMEZONE}}", "message": "{\"workspace\": \"{{WORKSPACE}}\"}",
+     "timeout": 120, "minimal_context": true, "persistent_session": false, "hide_in_chat": true,
+     "about": "Work days 09:15: review counts by state; reports only when stalled reviews rise."},
+    {"name": "qol-metrics", "kind": "script", "file": "jobs/qol_metrics.py", "function": "run",
+     "cron_expr": "0 10 * * 1", "timezone": "{{TIMEZONE}}", "message": "{\"workspace\": \"{{WORKSPACE}}\"}",
+     "timeout": 180, "minimal_context": true, "persistent_session": false, "hide_in_chat": true,
+     "about": "Mondays 10:00: measures the 5 QOL checks; the weekly report turns them into fixes."},
+    {"name": "stale-issues", "kind": "script", "file": "jobs/stale_issues.py", "function": "run",
+     "cron_expr": "30 10 * * 4", "timezone": "{{TIMEZONE}}", "message": "{\"workspace\": \"{{WORKSPACE}}\"}",
+     "timeout": 120, "minimal_context": true, "persistent_session": false, "hide_in_chat": true,
+     "about": "Thursdays 10:30: counts issues stale 30+ days or with no owner; needs gh."}
+  ],
+  "files": [
+    "briefing.md", "RULES.md", "questions.md",
+    "templates/brief.md",
+    "playbooks/action-items.md", "playbooks/routing.md", "playbooks/qol.md",
+    "dashboard/model.json", "dashboard/view.html",
+    "jobs/action_digest.py", "jobs/review_flow.py", "jobs/qol_metrics.py", "jobs/stale_issues.py"
+  ]
+}

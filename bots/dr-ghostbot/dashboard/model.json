@@ -1,0 +1,66 @@
+{
+  "types": {
+    "bots": {
+      "description": "rows {name, team, role, state, value, friction, last_active}",
+      "label": "Bots",
+      "source": {
+        "agentic": true
+      },
+      "type": "array"
+    },
+    "checks": {
+      "description": "rows {name, schedule, last_run, state, summary, ideas:[{n, problem, fix, status}]}",
+      "label": "Healthchecks",
+      "source": {
+        "agentic": true
+      },
+      "type": "array"
+    },
+    "headline": {
+      "label": "Headline",
+      "source": {
+        "agentic": true
+      },
+      "type": "text"
+    },
+    "jobs": {
+      "description": "rows {name, owner, when, state, note}",
+      "label": "Jobs",
+      "source": {
+        "agentic": true
+      },
+      "type": "array"
+    },
+    "needs_you": {
+      "description": "rows {text, why}",
+      "label": "Needs you",
+      "source": {
+        "agentic": true
+      },
+      "type": "array"
+    },
+    "updated_at": {
+      "label": "Last checked",
+      "source": {
+        "agentic": true
+      },
+      "type": "timestamp"
+    },
+    "waiting_count": {
+      "label": "Waiting count",
+      "source": {
+        "fold": "waiting",
+        "path": "count"
+      },
+      "type": "number"
+    },
+    "waiting_items": {
+      "label": "Waiting on you",
+      "source": {
+        "fold": "waiting",
+        "path": "items"
+      },
+      "type": "array"
+    }
+  }
+}

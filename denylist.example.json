@@ -1,0 +1,8 @@
+{
+  "_about": "Copy to denylist.local.json (git-ignored) or point $KIROBOT_DENYLIST at your copy. tools/pack.py and tests/run_all.py then refuse any of these in a bundle or in skills/. Keep your real list out of the repo.",
+  "names": ["Alex Example"],
+  "terms": ["acme-internal"],
+  "terms_case_sensitive": ["ACME"],
+  "substrings": ["intranet.example.com"],
+  "patterns": ["\\bTICKET-\\d{4,}\\b"]
+}

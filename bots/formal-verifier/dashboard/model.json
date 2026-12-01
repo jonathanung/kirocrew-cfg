@@ -1,0 +1,13 @@
+{
+  "types": {
+    "headline": {"label": "Headline", "description": "One sentence: are the proofs green, and is any spec stale?", "source": {"agentic": true}, "type": "text"},
+    "needs_you": {"label": "Needs you", "description": "Rows {text, why}. At most 5: a red proof, drift to review, a login to renew.", "source": {"agentic": true}, "type": "array"},
+    "last_build": {"label": "Last build", "description": "Object {at (ISO), ok (bool), seconds, theorems, note}.", "source": {"agentic": true}, "type": "object"},
+    "proofs": {"label": "Proofs", "description": "Rows {name, property, state, theorems, last_checked}. state: green, red, stale, new.", "source": {"agentic": true}, "type": "array"},
+    "drift": {"label": "Drift", "description": "Rows {spec, region, where}. Code a spec models that changed since its hash was taken.", "source": {"agentic": true}, "type": "array"},
+    "targets": {"label": "Worth proving", "description": "Rows {target, property, why, size, status}. From playbooks/targets.md; status: idea, picked, proved, dropped.", "source": {"agentic": true}, "type": "array"},
+    "updated_at": {"label": "Last updated", "source": {"agentic": true}, "type": "timestamp"},
+    "waiting_count": {"label": "Waiting count", "source": {"fold": "waiting", "path": "count"}, "type": "number"},
+    "waiting_items": {"label": "Waiting on you", "source": {"fold": "waiting", "path": "items"}, "type": "array"}
+  }
+}

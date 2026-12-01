@@ -1,0 +1,67 @@
+{
+  "types": {
+    "headline": {
+      "label": "Headline",
+      "description": "One sentence: where the project stands today.",
+      "source": {"agentic": true},
+      "type": "text"
+    },
+    "needs_you": {
+      "label": "Needs you",
+      "description": "Top 5 only. Rows {text, why}. Sorted by score from playbooks/action-items.md.",
+      "source": {"agentic": true},
+      "type": "array"
+    },
+    "picks": {
+      "label": "Picks",
+      "description": "Today's yes/no asks, posted once a day. Rows {ask, why}.",
+      "source": {"agentic": true},
+      "type": "array"
+    },
+    "action_items": {
+      "label": "Action items",
+      "description": "Rows {text, score, rule, source, age_days}. From signals/action-items.json plus chat asks.",
+      "source": {"agentic": true},
+      "type": "array"
+    },
+    "in_flight": {
+      "label": "Work in flight",
+      "description": "Rows {item, owner, state, next}. owner is a bot or skill name; state: running, waiting, blocked, done.",
+      "source": {"agentic": true},
+      "type": "array"
+    },
+    "review_flow": {
+      "label": "Review flow",
+      "description": "Counts only, never a list: {draft, waiting_review, changes_requested, approved, stalled, merged_7d, median_days_open, source}.",
+      "source": {"agentic": true},
+      "type": "object"
+    },
+    "qol": {
+      "label": "QOL ideas",
+      "description": "Rows {check, measure, fix, status}. check: Q1-Q5 from playbooks/qol.md; status: open, picked, done, skipped.",
+      "source": {"agentic": true},
+      "type": "array"
+    },
+    "jobs": {
+      "label": "Jobs",
+      "description": "Rows {name, when, state, note}. state: ok, new, failing, skipped, off.",
+      "source": {"agentic": true},
+      "type": "array"
+    },
+    "updated_at": {
+      "label": "Last updated",
+      "source": {"agentic": true},
+      "type": "timestamp"
+    },
+    "waiting_count": {
+      "label": "Waiting count",
+      "source": {"fold": "waiting", "path": "count"},
+      "type": "number"
+    },
+    "waiting_items": {
+      "label": "Waiting on you",
+      "source": {"fold": "waiting", "path": "items"},
+      "type": "array"
+    }
+  }
+}

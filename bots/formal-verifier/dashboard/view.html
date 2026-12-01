@@ -1,0 +1,125 @@
+<style>
+.fv{--fv-bg:#0f2a24;--fv-board:rgba(20,52,44,.92);--fv-chalk:#eef6ee;--fv-mu:#a9c7b8;--fv-line:rgba(238,246,238,.22);--fv-ok:#8ff0b0;--fv-bad:#ff9a8a;--fv-warn:#ffe08a;
+  position:relative;min-height:100vh;margin:-8px;padding:16px;color:var(--fv-chalk);background:radial-gradient(ellipse at 30% 0,#1d4a3f 0,var(--fv-bg) 60%);font-family:var(--font-sans);overflow:hidden}
+.fv *{box-sizing:border-box}
+.fv .glyphs{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.13;font-family:var(--font-serif);font-size:42px}
+.fv .glyphs span{position:absolute;animation:fv-float 18s linear infinite}
+@keyframes fv-float{from{transform:translateY(20vh) rotate(0)}to{transform:translateY(-30vh) rotate(25deg)}}
+@keyframes fv-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.fv.paused .glyphs span{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.fv .glyphs span,.fv .arrive{animation:none!important}}
+.fv .wrap{position:relative;max-width:1060px;margin:0 auto;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.fv .head,.fv .wide{grid-column:1/-1}
+.fv .card{background:var(--fv-board);border:1px solid var(--fv-line);border-radius:12px;padding:12px 14px;min-width:0;box-shadow:inset 0 0 30px rgba(0,0,0,.25)}
+.fv h1{margin:0;font-size:22px;font-family:var(--font-serif)}
+.fv h2{margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--fv-mu);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fv .hl{margin:6px 0 0;font-size:15px;overflow-wrap:anywhere}
+.fv .meta,.fv .none{margin:0;font-size:12px;color:var(--fv-mu);overflow-wrap:anywhere}
+.fv ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fv li{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.fv li>div{flex:1;min-width:0}
+.fv .tx{font-size:14px;overflow-wrap:anywhere}
+.fv .st{flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fv-mu);min-width:52px}
+.fv .s-green,.fv .s-proved,.fv .s-ok{color:var(--fv-ok)}.fv .s-red{color:var(--fv-bad)}.fv .s-stale,.fv .s-picked,.fv .s-new,.fv .s-idea{color:var(--fv-warn)}
+.fv .qed{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.fv .big{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.fv .stale{opacity:.6}
+.fv .nc{display:none;font-size:10px;border:1px solid var(--fv-warn);color:var(--fv-warn);border-radius:4px;padding:0 5px}
+.fv .stale .nc{display:inline-block}
+.fv .arrive{animation:fv-in .5s ease-out}
+</style>
+<div class="fv" id="fv">
+  <div class="glyphs" aria-hidden="true"><span style="left:6%;animation-delay:-2s">&#8704;</span><span style="left:28%;animation-delay:-9s">&#8866;</span><span style="left:52%;animation-delay:-5s">&#8707;</span><span style="left:74%;animation-delay:-13s">&#8718;</span><span style="left:90%;animation-delay:-7s">&#955;</span></div>
+  <div class="wrap">
+    <section class="card head" id="s-head"><h1>Formal Verifier</h1><p class="hl" id="hl">Waiting for the first build.</p><p class="meta">Updated <time id="upd">not yet</time> <span class="nc">not current</span></p></section>
+    <section class="card" id="s-build"><h2>Last build <span class="nc">not current</span></h2><div id="build"><p class="none">Not read yet.</p></div></section>
+    <section class="card" id="s-needs"><h2>Needs you <span class="nc">not current</span></h2><div id="needs"><p class="none">Not read yet.</p></div></section>
+    <section class="card wide" id="s-proofs"><h2>Proofs <span class="nc">not current</span></h2><div id="proofs"><p class="none">Not read yet.</p></div></section>
+    <section class="card" id="s-drift"><h2>Drift <span class="nc">not current</span></h2><div id="drift"><p class="none">Not read yet.</p></div></section>
+    <section class="card" id="s-targets"><h2>Worth proving <span class="nc">not current</span></h2><div id="targets"><p class="none">Not read yet.</p></div></section>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var K = window.kirocrew, root = document.getElementById('fv'), st = { has: {}, needs: [], wait: [], wcount: null, seen: {} };
+  function $(id) { return document.getElementById(id); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = String(x); return e; }
+  function txt(v) { return typeof v === 'string' ? v : (typeof v === 'number' && isFinite(v) ? String(v) : ''); }
+  function rows(v) { return Array.isArray(v) ? v.filter(function (r) { return r && typeof r === 'object' && !Array.isArray(r); }) : []; }
+  function key(s) { return txt(s).toLowerCase().replace(/[^a-z_]/g, ''); }
+  function clean(v) { return txt(v).replace(/(?:~|\/)(?:[\w.@-]+\/)+[\w.@-]*/g, 'a file').replace(/\s{2,}/g, ' ').trim(); }
+  function cap(s, n) { return s.length > n ? s.slice(0, n - 1) + '\u2026' : s; }
+  function ago(v) {
+    var t = Date.parse(txt(v)); if (!isFinite(t)) return 'not yet';
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+    var h = Math.round(m / 60); return h < 48 ? h + ' h ago' : Math.round(h / 24) + ' days ago';
+  }
+  function tag(s) { var k = key(s) || 'unknown'; return el('span', 'st s-' + k, k); }
+  function list(box, items, draw, empty) {
+    box.textContent = '';
+    if (!items.length) { box.appendChild(el('p', 'none', empty)); return; }
+    var ul = el('ul');
+    items.forEach(function (r) {
+      var li = draw(r); if (!li) return;
+      var k = li.textContent.slice(0, 80);
+      if (st.booted && !st.seen[k]) li.classList.add('arrive');
+      st.seen[k] = 1; ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  function line(lead, text, sub) {
+    var li = el('li'); li.appendChild(lead);
+    var d = el('div'); d.appendChild(el('div', 'tx', text)); if (sub) d.appendChild(el('p', 'meta', sub));
+    li.appendChild(d); return li;
+  }
+  function drawNeeds() {
+    var all = st.needs.slice(0, 5).map(function (r) { return { t: cap(clean(r.text), 260), w: cap(clean(r.why), 200) }; });
+    st.wait.forEach(function (r) { var t = cap(clean(r.text), 260); if (t) all.push({ t: t, w: 'This waits for you in chat.' }); });
+    var extra = typeof st.wcount === 'number' ? st.wcount - st.wait.length : 0;
+    if (extra > 0) all.push({ t: extra + ' more waiting in chat.', w: '' });
+    list($('needs'), all.filter(function (r) { return r.t; }), function (r) { return line(el('span', 'st s-stale', 'you'), r.t, r.w); },
+      st.has.needs_you || st.has.waiting_count ? 'Nothing needs you.' : 'Not read yet.');
+  }
+  function sub(name, sec, fn) {
+    K.subscribe(name, function (v, n, meta) {
+      if (v === undefined && !st.has[name]) return;
+      st.has[name] = true; fn(v); if (sec) $(sec).classList.toggle('stale', !!(meta && meta.missing));
+    });
+  }
+  if (!K || typeof K.subscribe !== 'function') { $('hl').textContent = 'No data link.'; return; }
+  sub('headline', 's-head', function (v) { $('hl').textContent = cap(clean(v), 280) || 'No headline yet.'; });
+  sub('updated_at', null, function (v) { var u = $('upd'); u.setAttribute('data-at', txt(v)); u.textContent = ago(v); });
+  sub('needs_you', 's-needs', function (v) { st.needs = rows(v); drawNeeds(); });
+  sub('waiting_items', null, function (v) { st.wait = rows(v); drawNeeds(); });
+  sub('waiting_count', null, function (v) { st.wcount = typeof v === 'number' && v >= 0 ? Math.round(v) : null; drawNeeds(); });
+  sub('last_build', 's-build', function (v) {
+    var box = $('build'); box.textContent = '';
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { box.appendChild(el('p', 'none', 'No build yet.')); return; }
+    var q = el('div', 'qed');
+    q.appendChild(el('span', 'big ' + (v.ok === true ? 's-green' : v.ok === false ? 's-red' : ''), v.ok === true ? '\u220e green' : v.ok === false ? 'red' : 'unknown'));
+    if (typeof v.theorems === 'number') q.appendChild(el('span', 'meta', v.theorems + ' theorems'));
+    if (typeof v.seconds === 'number') q.appendChild(el('span', 'meta', Math.round(v.seconds) + ' s'));
+    box.appendChild(q);
+    box.appendChild(el('p', 'meta', 'Built ' + ago(v.at) + (txt(v.note) ? ' \u00b7 ' + cap(clean(v.note), 160) : '')));
+  });
+  sub('proofs', 's-proofs', function (v) {
+    list($('proofs'), rows(v), function (r) {
+      var n = cap(clean(r.name), 80); if (!n) return null;
+      var bits = [cap(clean(r.property), 200), typeof r.theorems === 'number' ? r.theorems + ' theorems' : '', txt(r.last_checked) ? 'checked ' + ago(r.last_checked) : ''].filter(Boolean);
+      return line(tag(r.state), n, bits.join(' \u00b7 '));
+    }, 'No proofs yet.');
+  });
+  sub('drift', 's-drift', function (v) {
+    list($('drift'), rows(v), function (r) { var s = cap(clean(r.spec), 80); return s ? line(tag('stale'), s, [cap(clean(r.region), 120), cap(clean(r.where), 80)].filter(Boolean).join(' \u00b7 ')) : null; }, 'No drift: every spec matches its code.');
+  });
+  sub('targets', 's-targets', function (v) {
+    list($('targets'), rows(v), function (r) { var t = cap(clean(r.target), 120); return t ? line(tag(r.status || 'idea'), t, [cap(clean(r.property), 160), txt(r.size)].filter(Boolean).join(' \u00b7 ')) : null; }, 'No targets yet.');
+  });
+  function vis() { root.classList.toggle('paused', !!document.hidden); }
+  document.addEventListener('visibilitychange', vis); vis();
+  window.addEventListener('kirocrew-dashboard', function () { var u = $('upd'); u.textContent = ago(u.getAttribute('data-at')); });
+  st.booted = true;
+})();
+</script>

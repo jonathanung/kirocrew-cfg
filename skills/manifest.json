@@ -1,0 +1,932 @@
+{
+ "generated_at": "2026-12-01T05:38:26Z",
+ "skills": {
+  "warden": {
+   "group": "warden",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/warden",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "e479742a6a8ed1c4c0e9d76ed41d38cdee52bc14d3aa1acb6e77b90a71df08a1",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "for-warden": [
+     "backtick",
+     "path"
+    ],
+    "warden-core": [
+     "path"
+    ],
+    "warden-dev": [
+     "backtick"
+    ],
+    "warden-example": [
+     "backtick"
+    ]
+   },
+   "files": {
+    "SKILL.md": "e479742a6a8ed1c4c0e9d76ed41d38cdee52bc14d3aa1acb6e77b90a71df08a1",
+    "scripts/precheck.sh": "49e46876a31d48cd9d0edfec32ec9d27ebf68e72655155530ac141adaf4bf0aa"
+   },
+   "replacements": []
+  },
+  "warden-core": {
+   "group": "warden",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/warden-core",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "3a5008ce9b76504f1ec9fbc71cbc020e28d7d9ac09d6e30994c6c52350f14548",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "blast-radius": [
+     "backtick",
+     "path"
+    ],
+    "correct": [
+     "backtick",
+     "path"
+    ],
+    "for-warden": [
+     "backtick",
+     "path"
+    ],
+    "interrogate": [
+     "backtick",
+     "path"
+    ],
+    "no-comments": [
+     "backtick",
+     "path"
+    ],
+    "unslop": [
+     "backtick",
+     "path"
+    ],
+    "warden": [
+     "backtick"
+    ],
+    "warden-dev": [
+     "backtick",
+     "path"
+    ],
+    "warden-evals": [
+     "backtick",
+     "path"
+    ],
+    "warden-example": [
+     "backtick"
+    ],
+    "warden-formal-verification": [
+     "backtick"
+    ],
+    "warden-orchestrator": [
+     "backtick",
+     "path"
+    ],
+    "why": [
+     "backtick",
+     "path"
+    ],
+    "writing-for-agents": [
+     "backtick",
+     "path"
+    ]
+   },
+   "files": {
+    "SKILL.md": "3a5008ce9b76504f1ec9fbc71cbc020e28d7d9ac09d6e30994c6c52350f14548"
+   },
+   "replacements": []
+  },
+  "warden-dev": {
+   "group": "warden",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/warden-dev",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "06d23dc990f6a193122c6f89c633351b2bbf4c23d906ab2b3dc3b6ccbccb036e",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "codebase-design": [
+     "backtick"
+    ],
+    "create-formal-verification-skill": [
+     "backtick"
+    ],
+    "create-warden": [
+     "backtick"
+    ],
+    "diagnosing-bugs": [
+     "backtick"
+    ],
+    "example-pr-authoring": [
+     "path"
+    ],
+    "for-warden": [
+     "backtick",
+     "path"
+    ],
+    "how": [
+     "backtick"
+    ],
+    "principle-sequence-verifiable-units": [
+     "backtick"
+    ],
+    "principle-type-system-discipline": [
+     "backtick"
+    ],
+    "research": [
+     "backtick"
+    ],
+    "statechart": [
+     "backtick"
+    ],
+    "tdd": [
+     "backtick"
+    ],
+    "typescript-best-practices": [
+     "backtick"
+    ],
+    "warden": [
+     "path"
+    ],
+    "warden-core": [
+     "path"
+    ],
+    "warden-example": [
+     "backtick"
+    ],
+    "warden-formal-verification": [
+     "backtick"
+    ]
+   },
+   "files": {
+    "SKILL.md": "06d23dc990f6a193122c6f89c633351b2bbf4c23d906ab2b3dc3b6ccbccb036e"
+   },
+   "replacements": []
+  },
+  "warden-evals": {
+   "group": "warden",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/warden-evals",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "03fcc2d75be3c29ed714abca7dd49818c850ab3a34cbc7784c8f26f19fbbab24",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "warden": [
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "03fcc2d75be3c29ed714abca7dd49818c850ab3a34cbc7784c8f26f19fbbab24",
+    "results.tsv": "39f1a77b94a25b9ced2f55e03fc036d7b0206c67694abcd64de8ea221cef9ac7"
+   },
+   "replacements": []
+  },
+  "warden-orchestrator": {
+   "group": "warden",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/warden-orchestrator",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "89994bbd7c9e099f4937b05765f5a82a52f022fbad8e1454236866e653dcafa8",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "correct": [
+     "backtick"
+    ],
+    "create-formal-verification-skill": [
+     "backtick"
+    ],
+    "figure-it-out": [
+     "backtick"
+    ],
+    "grilling": [
+     "backtick"
+    ],
+    "in-your-own-words": [
+     "backtick"
+    ],
+    "ketchup": [
+     "backtick"
+    ],
+    "reply-like-me": [
+     "backtick"
+    ],
+    "research": [
+     "backtick"
+    ],
+    "show-me-your-work": [
+     "backtick"
+    ],
+    "statechart": [
+     "backtick"
+    ],
+    "to-questionnaire": [
+     "backtick"
+    ],
+    "warden": [
+     "backtick",
+     "path"
+    ],
+    "warden-core": [
+     "backtick",
+     "path"
+    ],
+    "warden-dev": [
+     "backtick",
+     "path"
+    ],
+    "warden-evals": [
+     "backtick"
+    ]
+   },
+   "files": {
+    "SKILL.md": "89994bbd7c9e099f4937b05765f5a82a52f022fbad8e1454236866e653dcafa8"
+   },
+   "replacements": []
+  },
+  "warden-formal-verification": {
+   "group": "warden",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/warden-formal-verification",
+   "version": "1.0.0",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "214af3b99433b14598e4b59e78aea6983ad66dbb0a3b5cdbc89eee813f555078",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "for-warden": [
+     "backtick"
+    ],
+    "warden": [
+     "backtick"
+    ],
+    "warden-core": [
+     "backtick"
+    ]
+   },
+   "files": {
+    "SKILL.md": "214af3b99433b14598e4b59e78aea6983ad66dbb0a3b5cdbc89eee813f555078"
+   },
+   "replacements": []
+  },
+  "create-warden": {
+   "group": "warden",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/create-warden",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "9aa0ac01d81d7e1bfd9c0b89854b283c6761a1e63a2327f69c26b62d41a8eede",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "for-warden": [
+     "backtick"
+    ],
+    "warden": [
+     "backtick"
+    ],
+    "warden-core": [
+     "path"
+    ],
+    "warden-example": [
+     "backtick"
+    ]
+   },
+   "files": {
+    "SKILL.md": "9aa0ac01d81d7e1bfd9c0b89854b283c6761a1e63a2327f69c26b62d41a8eede"
+   },
+   "replacements": []
+  },
+  "for-warden": {
+   "group": "warden",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/for-warden",
+   "version": "1.11.0",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "e10461c78706517b4819af145cb5906b2a5b608d796e1938135faf77fabd7469",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "code-reviews": [
+     "backtick",
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "e10461c78706517b4819af145cb5906b2a5b608d796e1938135faf77fabd7469",
+    "scripts/check-description.sh": "f4c97e7771651b2a0abe54c440c87b92b3dbc249d546f11b75e4ed18fd444ffd"
+   },
+   "replacements": []
+  },
+  "warden-example": {
+   "group": "project",
+   "level": 0,
+   "source": "~/.kiro/crew/skills/warden-example",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "686e11b7b23aaf073a616bbd1a59d34424caa910f7e83b000f57f03b1d2c5bca",
+   "managed": false,
+   "project_specific": true,
+   "needs": {
+    "example-pr-authoring": [
+     "backtick"
+    ],
+    "warden": [
+     "backtick"
+    ],
+    "warden-core": [
+     "path"
+    ]
+   },
+   "files": {
+    "SKILL.md": "686e11b7b23aaf073a616bbd1a59d34424caa910f7e83b000f57f03b1d2c5bca"
+   },
+   "replacements": []
+  },
+  "blast-radius": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/blast-radius",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "2e10745b97f5862323dcda3b29ca60d56b5c3c98e37020085d26b48efbe0a436",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "how": [
+     "backtick"
+    ],
+    "unslop": [
+     "backtick"
+    ],
+    "why": [
+     "backtick"
+    ]
+   },
+   "files": {
+    "SKILL.md": "2e10745b97f5862323dcda3b29ca60d56b5c3c98e37020085d26b48efbe0a436"
+   },
+   "replacements": []
+  },
+  "correct": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/correct",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba"
+   },
+   "replacements": []
+  },
+  "interrogate": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/interrogate",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "3f3c2e9b8cf6b180dba9f32a4aff85e5691b09805232468e37a0ba45437a9984",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "arena": [
+     "wording"
+    ],
+    "in-your-own-words": [
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "3f3c2e9b8cf6b180dba9f32a4aff85e5691b09805232468e37a0ba45437a9984"
+   },
+   "replacements": []
+  },
+  "no-comments": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/no-comments",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "9e85ed37c0dab3ed3037058951842946a016f00d898f04382379b6ac4ddb2b5a",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "codebase-design": [
+     "backtick"
+    ],
+    "how": [
+     "backtick"
+    ],
+    "why": [
+     "backtick"
+    ]
+   },
+   "files": {
+    "COMMENT-SICKO.md": "3e239e40b7b4b9beb2cf7f3ccc57f2388eb8b69bd1ba8ae888ef87ef6e0e2116",
+    "SKILL.md": "9e85ed37c0dab3ed3037058951842946a016f00d898f04382379b6ac4ddb2b5a"
+   },
+   "replacements": []
+  },
+  "unslop": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/unslop",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "ccab208e315ce05e2fab8eeee2f7879f1289b5c6844840b2d307adf31c79144f",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "ccab208e315ce05e2fab8eeee2f7879f1289b5c6844840b2d307adf31c79144f"
+   },
+   "replacements": []
+  },
+  "why": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/why",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "144d42e7712723d763e607bc0a969e5f1cdf83ec7228519d87677cc534571bed",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "how": [
+     "backtick"
+    ],
+    "poteto-mode": [
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "144d42e7712723d763e607bc0a969e5f1cdf83ec7228519d87677cc534571bed",
+    "references/epistemics.md": "d54a2361b2d5973bc3fe2edf62f446d87935974d4b40d47f23b9529f956ca758",
+    "references/investigator-prompt.md": "c44afba186f899094f3694e6c9d6de5d14ff7c4ce28b787a9f50fc789c9a7fc3",
+    "references/source-playbook.md": "9ae9dcb9d09111c9facc68510331c5aba4aed9b1b057314ff1fc0e166ad3993a",
+    "references/sources/code-archaeology.md": "a4a3970e9db448054aed676f3f7feeee667b4b69f0bd57c8fd72b751be687cc7",
+    "references/sources/databricks.md": "ab335ca7c9858c956edd383d79f839647d0d99c76e9dc201bb3625f187e8f6ad",
+    "references/sources/datadog.md": "b139faac5dc11b8f26c8255dce6033c1a6ac143b038d3dd103f2034c5dbec9cd",
+    "references/sources/incident-postmortem.md": "bf2661f1a81c37700884a45b77d6289be0c802b065febced31990e6564510839",
+    "references/sources/linear.md": "01304e7f1badfcfb78babbb0edcadeb3cc8dd3f713793420cdff24ba190f907c",
+    "references/sources/notion.md": "3bcfa695c49dfad4ac036d5d7181c12585f55ac04f1936198d16ab75a2788997",
+    "references/sources/sentry.md": "2d4f83048eac1df530b399e2aed75dd7c9c18577b7665420aaeb96d0ceb0b702",
+    "references/sources/slack.md": "3bc6309f5c7b26ace3b919dbd7f7b048861dd2020f910fe24f656cc74b3b661c",
+    "references/synthesizer-prompt.md": "11c62671aa7b7a6e3d36929ffe2b59bf95e6ca664eee4d93e6ee527dd3390ddb"
+   },
+   "replacements": []
+  },
+  "writing-for-agents": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/writing-for-agents",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "5c52ecc8e596b10306d374cf6f9770a4252b00340139ed8df587c6fff1d67605",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL-MECHANICS.md": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+    "SKILL.md": "5c52ecc8e596b10306d374cf6f9770a4252b00340139ed8df587c6fff1d67605"
+   },
+   "replacements": []
+  },
+  "codebase-design": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/codebase-design",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "4bc522c6c33833660eac7be6719406b8176ea6f1a156617078baf1e478bc30d8",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+    "DESIGN-IT-TWICE.md": "a1d141b14bb716a1e3352199f331c68226e71acc929b312c93e739e89db9e970",
+    "SKILL.md": "4bc522c6c33833660eac7be6719406b8176ea6f1a156617078baf1e478bc30d8"
+   },
+   "replacements": []
+  },
+  "create-formal-verification-skill": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/create-formal-verification-skill",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "3fa8546ccd4673eb62bee12388ff86d2c69cbba20733d9047fd05fd67d8e6d3d",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "3fa8546ccd4673eb62bee12388ff86d2c69cbba20733d9047fd05fd67d8e6d3d"
+   },
+   "replacements": []
+  },
+  "diagnosing-bugs": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/diagnosing-bugs",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "9a2477bda27a7c0234a068ede74d6a425f6d951c0588ff2f9196462a44c4f91b",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "9a2477bda27a7c0234a068ede74d6a425f6d951c0588ff2f9196462a44c4f91b",
+    "scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+   },
+   "replacements": []
+  },
+  "how": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/how",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "08a00079bb15b4258874ac3ff62d4ca7e94350ffedb521d0fd296dc9dd21904e",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "poteto-mode": [
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "08a00079bb15b4258874ac3ff62d4ca7e94350ffedb521d0fd296dc9dd21904e",
+    "references/explainer-prompt.md": "ddb89cebefc24e2b54517a331aedfe045b6971e101f45c71b8cef4cccff45bff",
+    "references/explorer-prompt.md": "6300128385ee940fd42ecb84b0e623435440a2dc283eae54ee4a52ba56947ba1"
+   },
+   "replacements": []
+  },
+  "principle-sequence-verifiable-units": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/principle-sequence-verifiable-units",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "2ccbbacc56ace5afdfb8670cef19d7bd009fb2a0033b9a741cbdf2b6baf72187",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "build-the-lever": [
+     "wording"
+    ],
+    "prove-it-works": [
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "2ccbbacc56ace5afdfb8670cef19d7bd009fb2a0033b9a741cbdf2b6baf72187"
+   },
+   "replacements": []
+  },
+  "principle-type-system-discipline": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/principle-type-system-discipline",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "5cdaf79785e3c12b2592b9469ee8c272143eb86ab7a18d8382197cea5fd30106",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "boundary-discipline": [
+     "wording"
+    ],
+    "encode-lessons-in-structure": [
+     "wording"
+    ],
+    "typescript-best-practices": [
+     "backtick",
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "5cdaf79785e3c12b2592b9469ee8c272143eb86ab7a18d8382197cea5fd30106"
+   },
+   "replacements": []
+  },
+  "research": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/research",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "653127a29976035cabb2614b0a46ebd02aafb83c7af0249b8c26e726845cb9ff",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "653127a29976035cabb2614b0a46ebd02aafb83c7af0249b8c26e726845cb9ff"
+   },
+   "replacements": []
+  },
+  "statechart": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/statechart",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "11e834b65fdca910fa2232cfc27ae8d321257bff34d87a82557dcf74e54367df",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "11e834b65fdca910fa2232cfc27ae8d321257bff34d87a82557dcf74e54367df",
+    "references/render.md": "8cca446eb0c8f87f2ef7b97c4b149f59aacdc153134b4217c4bcde09b10ac3c4",
+    "scripts/backends/cfg.ts": "aea4d8766d214e7fa08f4881f1037319655e75eb56652e1b6d5d4f13a162e3e1",
+    "scripts/backends/mermaid.ts": "75704b2704a9399a39479ff704a580d5b9a1d0fede01fe771df28bf799b434b6",
+    "scripts/backends/plain-text.ts": "e2bedb855eb3806ec3fe7a7bfa49baa309fb4cf0da425b5fe1e0686268ce255a",
+    "scripts/backends/report.ts": "730b4048578ab0468e1581f16fec60b246e321161effb68e481efb373f0f2501",
+    "scripts/frontends/config.ts": "5eeab1e755f20a2c83b408c6503fdc9c6b10c971d8dedad3f912bd15f9763daf",
+    "scripts/frontends/dot.ts": "4eef9ec848557dcd01ca8dbbec75b71c0653c1b73583108bafbb6f559f6d677b",
+    "scripts/frontends/marks.ts": "eb0120e61a4004a435c7b7c46916da9dc8b2fa8696ed0d3eb64dc953fed3ab11",
+    "scripts/frontends/messages.ts": "36bfc6fb3ffa86897661efb2aa67bd95b55a4da9a3e952831f6e0668826b4b92",
+    "scripts/frontends/spec.ts": "450cdfc8d0577a96818ca3697efebbbf70b530a4ba7e3eee03cf1ba8d3f1a0fd",
+    "scripts/frontends/trace.ts": "7d083cf89b81c41556fc3fd5f07019886e0f6783c632475e7181ac4b81887367",
+    "scripts/frontends/value.ts": "7c54be394b7a10f60591858a0f08fb1e8dc0941df1f38ede07fbe7719ff56da0",
+    "scripts/frontends/verdict.ts": "0d0a9d6b6d6da5a7c48851b86d9d041f22982404dda6288795a1715138d7008b",
+    "scripts/frontends/view.ts": "2c0af8939321c5aaed4b6ecac8ce6a98d0e6774d8bd15d4b02fe4f406b8c9620",
+    "scripts/ir.ts": "5602beca4e4ac08421cfa07e4da989f0e75439f1d136cc923226909e771dc7ff",
+    "scripts/package.json": "2c36842f391275b0f343a38947560adee155fab4a744eacef1e595e9f07c4e3d",
+    "scripts/passes/annotate.ts": "dc8eeee09c3a9a0c060f32fb1d554e01bd80e5265751cdeb041ef3e19561b92a",
+    "scripts/passes/label.ts": "b5ef402369c5e7846be1fd39165e95cbfe715fc36eb9331a0401b26523c539c9",
+    "scripts/passes/lift.ts": "8977dddc6c93bb2e3914d5b50760eb66876107ba51e2b8cf9e18611b4c40c89c",
+    "scripts/passes/loop-check.ts": "07d459385849aa35834040bf34e279c39baba68244ec9da17c57703a6ee8e2d4",
+    "scripts/passes/paths.ts": "9af1066b007ef86cb05c5e278eef09f090f1e46eb91d356e5146edbd4fee4ec7",
+    "scripts/passes/reach.ts": "b52b38f926814937b733221b40bd31075a69a2fb91ecbce2164752a8684bc5d6",
+    "scripts/passes/region-check.ts": "8a6e0618740a14bb7048f6563b4324958177f4685d4d6d90364cc6245b1498b4",
+    "scripts/passes/regions.ts": "d740ebfdbb5ec7b4984412a635a596b43af7a77b8bcb49a1463c8afa75299f72",
+    "scripts/pipeline.ts": "8aa8d9295ab6762f7f2ffae91a0aee98b1a1314747c875edba4598fdab8ed543",
+    "scripts/run.ts": "f330e0a3b0a9f8181c2e52252c4a47db3f0a64f79a7cca5490263e33a5f13c72",
+    "scripts/statechart": "aeffb7077850fd4c225e3d18049ca6ed7b988cf48e88cd8463526a7feaa74d13",
+    "scripts/statechart.ts": "1c653f05d0cd0f3298455701f36e3d7d1f837f93e6e642f7c20afb5d613c2d12",
+    "scripts/tsconfig.json": "6bb2af53f7b251328e6117cd4fb761468dc4d4b96085d31a19304ccb73c32cc1",
+    "scripts/worker.ts": "1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b"
+   },
+   "replacements": []
+  },
+  "tdd": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/tdd",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f"
+   },
+   "replacements": []
+  },
+  "typescript-best-practices": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/typescript-best-practices",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "ec1dac086d3708e5940d45d250c30a37dd953b4e3cb2ca0692f5851d7a039e27",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "boundary-discipline": [
+     "wording"
+    ],
+    "principle-type-system-discipline": [
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "ec1dac086d3708e5940d45d250c30a37dd953b4e3cb2ca0692f5851d7a039e27",
+    "references/patterns.md": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77"
+   },
+   "replacements": []
+  },
+  "figure-it-out": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/figure-it-out",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "bdb23cdbd82a1e6af094b495691c832a6f7f3ab9706ba9edbeb664ef51a726e1",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "architect": [
+     "wording"
+    ],
+    "encode-lessons-in-structure": [
+     "wording"
+    ],
+    "foundational-thinking": [
+     "wording"
+    ],
+    "laziness-protocol": [
+     "wording"
+    ],
+    "never-block-on-the-human": [
+     "wording"
+    ],
+    "poteto-mode": [
+     "wording"
+    ],
+    "principle-sequence-verifiable-units": [
+     "wording"
+    ],
+    "prove-it-works": [
+     "wording"
+    ],
+    "separate-before-serializing-shared-state": [
+     "wording"
+    ],
+    "show-me-your-work": [
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "bdb23cdbd82a1e6af094b495691c832a6f7f3ab9706ba9edbeb664ef51a726e1"
+   },
+   "replacements": []
+  },
+  "grilling": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/grilling",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "a57a8dd1f0e742e023e6cd6abbdc08266ce7c6aec597deb347209365521f382c",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "a57a8dd1f0e742e023e6cd6abbdc08266ce7c6aec597deb347209365521f382c"
+   },
+   "replacements": []
+  },
+  "in-your-own-words": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/in-your-own-words",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad"
+   },
+   "replacements": []
+  },
+  "ketchup": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/ketchup",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "f2923ffd14f6fc778f75a47aaed1f317fb5fd00b5701ca769d6446c74106dead",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "f2923ffd14f6fc778f75a47aaed1f317fb5fd00b5701ca769d6446c74106dead"
+   },
+   "replacements": []
+  },
+  "reply-like-me": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/reply-like-me",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "455e7322fa6751a5b6e8a1fec2c9f180bb876202db17cab590283c4cb606fa1d",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "455e7322fa6751a5b6e8a1fec2c9f180bb876202db17cab590283c4cb606fa1d"
+   },
+   "replacements": []
+  },
+  "show-me-your-work": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/show-me-your-work",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "920a8217cbb62f92a2222fb81fc9eab17ecd554a0277e444a95a927195139bd1",
+   "managed": false,
+   "project_specific": false,
+   "needs": {
+    "encode-lessons-in-structure": [
+     "wording"
+    ],
+    "poteto-mode": [
+     "wording"
+    ],
+    "unslop": [
+     "wording"
+    ]
+   },
+   "files": {
+    "SKILL.md": "920a8217cbb62f92a2222fb81fc9eab17ecd554a0277e444a95a927195139bd1",
+    "references/decision-log-template.tsv": "6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76",
+    "scripts/log.sh": "d412bedb15621d27040c86d5d4f477ec239d51e3cead98f1e055e8bce1d37e21"
+   },
+   "replacements": []
+  },
+  "to-questionnaire": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/to-questionnaire",
+   "version": "",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "359d4510080dbc6122f6b36d858f69c4a59b59eb76802fee9db2d3f10b8e5817",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "359d4510080dbc6122f6b36d858f69c4a59b59eb76802fee9db2d3f10b8e5817"
+   },
+   "replacements": []
+  },
+  "code-reviews": {
+   "group": "deps",
+   "level": 1,
+   "source": "~/.kiro/crew/skills/code-reviews",
+   "version": "1.0.0",
+   "mtime": "2026-11-26T21:54:40Z",
+   "skill_md_sha256": "a306fd67988570d5745d20e370f62df02a61c5accbf4f9a43b01c6da276b34b2",
+   "managed": false,
+   "project_specific": false,
+   "needs": {},
+   "files": {
+    "SKILL.md": "a306fd67988570d5745d20e370f62df02a61c5accbf4f9a43b01c6da276b34b2",
+    "references/addressing-feedback.md": "0524a35f22bf4083ace96ba0b99f9c76e920ecf07cac6f2d6745d85ef61523a0",
+    "references/creating-reviews.md": "6f4473a08edefc0b41b5bcaa4cb462cdd10bb27184f98abca36443c5707e02cb",
+    "references/creating-revisions.md": "5bd608e0b694c8778898c614c0ad27ae204a5e07e11255c4863c16d8befc0e31",
+    "references/reviewing-code.md": "b56662146480a64a970f3e945e1a0be089beb0dd228381326023c0f8f83b5761"
+   },
+   "replacements": []
+  }
+ },
+ "missing": {
+  "architect": [
+   "figure-it-out"
+  ],
+  "arena": [
+   "interrogate"
+  ],
+  "boundary-discipline": [
+   "principle-type-system-discipline",
+   "typescript-best-practices"
+  ],
+  "build-the-lever": [
+   "principle-sequence-verifiable-units"
+  ],
+  "encode-lessons-in-structure": [
+   "figure-it-out",
+   "principle-type-system-discipline",
+   "show-me-your-work"
+  ],
+  "foundational-thinking": [
+   "figure-it-out"
+  ],
+  "laziness-protocol": [
+   "figure-it-out"
+  ],
+  "never-block-on-the-human": [
+   "figure-it-out"
+  ],
+  "poteto-mode": [
+   "figure-it-out",
+   "how",
+   "show-me-your-work",
+   "why"
+  ],
+  "prove-it-works": [
+   "figure-it-out",
+   "principle-sequence-verifiable-units"
+  ],
+  "separate-before-serializing-shared-state": [
+   "figure-it-out"
+  ]
+ }
+}
